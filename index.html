@@ -11,11 +11,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-
 <style>
-/* ═══════════════════════════════════════════════════════════
-   DESIGN SYSTEM
-═══════════════════════════════════════════════════════════ */
 :root{
   --bg:#080d1c;--surface:#0d1226;--card:#111729;--card2:#161e33;
   --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
@@ -30,7 +26,7 @@
   --gg:linear-gradient(135deg,#34d399,#059669);
   --gr:linear-gradient(135deg,#f87171,#dc2626);
   --r:14px;--rsm:9px;--rlg:20px;
-  --sh:0 20px 60px rgba(0,0,0,.55);--shm:0 8px 30px rgba(0,0,0,.4);
+  --shm:0 8px 30px rgba(0,0,0,.4);
   --fd:'Plus Jakarta Sans',sans-serif;--fh:'Bebas Neue',sans-serif;
   --tr:all .22s cubic-bezier(.4,0,.2,1);
 }
@@ -39,41 +35,148 @@ html{scroll-behavior:smooth}
 body{font-family:var(--fd);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.6}
 body::before{content:'';position:fixed;inset:0;z-index:0;
   background:radial-gradient(ellipse 900px 600px at 5% -5%,rgba(91,156,246,.1) 0%,transparent 70%),
-             radial-gradient(ellipse 700px 500px at 95% 85%,rgba(45,212,191,.08) 0%,transparent 70%),
-             radial-gradient(ellipse 500px 500px at 50% 45%,rgba(167,139,250,.05) 0%,transparent 70%);
+             radial-gradient(ellipse 700px 500px at 95% 85%,rgba(45,212,191,.08) 0%,transparent 70%);
   pointer-events:none}
 body::after{content:'';position:fixed;inset:0;z-index:0;
   background-image:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),
                    linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);
   background-size:44px 44px;pointer-events:none}
-
 .app{position:relative;z-index:1}
 .wrap{max-width:1400px;margin:0 auto;padding:0 22px 80px}
 
 /* ── Topbar ── */
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:28px 0 30px;flex-wrap:wrap;gap:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:28px 0 26px;flex-wrap:wrap;gap:14px}
 .brand{display:flex;align-items:center;gap:15px}
 .brand-icon{width:50px;height:50px;background:var(--gp);border-radius:var(--r);display:grid;place-items:center;font-size:21px;color:#fff;box-shadow:0 0 28px rgba(91,156,246,.4);flex-shrink:0}
 .brand-name{font-family:var(--fh);font-size:1.55rem;letter-spacing:.04em;background:var(--gp);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
 .brand-sub{font-size:.74rem;color:var(--muted);margin-top:3px}
 .topbar-r{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-
-/* pills */
 .pill{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;background:var(--card);border:1px solid var(--border2);border-radius:999px;font-size:.77rem;color:var(--muted)}
 .dot{width:7px;height:7px;border-radius:50%}
 .dot-live{background:var(--green);box-shadow:0 0 7px var(--green);animation:pulse 2s ease-in-out infinite}
 .dot-warn{background:var(--amber);box-shadow:0 0 7px var(--amber);animation:pulse 2s ease-in-out infinite}
-.dot-err {background:var(--red);  box-shadow:0 0 7px var(--red)}
-.dot-load{background:var(--blue); box-shadow:0 0 7px var(--blue);animation:blink .8s linear infinite}
+.dot-err{background:var(--red);box-shadow:0 0 7px var(--red)}
+.dot-load{background:var(--blue);box-shadow:0 0 7px var(--blue);animation:blink .8s linear infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:var(--rsm);font-family:var(--fd);font-size:.82rem;font-weight:600;border:none;cursor:pointer;transition:var(--tr);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:var(--rsm);font-family:var(--fd);font-size:.82rem;font-weight:600;border:none;cursor:pointer;transition:var(--tr);white-space:nowrap;text-decoration:none}
 .btn-p{background:var(--gp);color:#fff;box-shadow:0 4px 14px rgba(91,156,246,.3)}
 .btn-p:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(91,156,246,.45)}
 .btn-g{background:var(--card);border:1px solid var(--border2);color:var(--text)}
 .btn-g:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-d)}
+.btn-green{background:var(--gg);color:#fff}
+.btn-green:hover{transform:translateY(-2px);opacity:.9}
+.btn-amber{background:linear-gradient(135deg,#fbbf24,#d97706);color:#000;font-weight:700}
+.btn-amber:hover{transform:translateY(-2px);opacity:.9}
+
+/* ══════════════════════════════════════════
+   PANDUAN CORS CARD — komponen utama
+══════════════════════════════════════════ */
+#corsGuide{
+  background:var(--card);
+  border:1px solid rgba(251,191,36,.3);
+  border-radius:var(--rlg);
+  margin-bottom:20px;
+  overflow:hidden;
+}
+.cors-header{
+  background:linear-gradient(135deg,rgba(251,191,36,.12),rgba(251,191,36,.04));
+  border-bottom:1px solid rgba(251,191,36,.2);
+  padding:18px 22px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+.cors-title{
+  display:flex;align-items:center;gap:10px;
+  font-size:1rem;font-weight:700;color:var(--amber);
+}
+.cors-title i{font-size:1.1rem}
+.cors-body{padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+
+/* Penjelasan singkat */
+.cors-explain{
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:16px 18px;
+  font-size:.85rem;line-height:1.75;color:var(--muted);
+}
+.cors-explain strong{color:var(--text)}
+.cors-analogy{
+  margin-top:10px;padding:10px 14px;
+  background:rgba(91,156,246,.07);
+  border-left:3px solid var(--blue);
+  border-radius:0 8px 8px 0;
+  font-size:.83rem;color:#93c5fd;font-style:italic;
+}
+
+/* Solusi steps */
+.cors-solutions{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.sol-card{
+  background:var(--card2);border:1px solid var(--border2);border-radius:var(--r);
+  padding:16px;position:relative;overflow:hidden;
+}
+.sol-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sol-1::before{background:var(--gg)}
+.sol-2::before{background:var(--gp)}
+.sol-3::before{background:linear-gradient(90deg,var(--amber),#d97706)}
+.sol-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;
+  font-size:.78rem;font-weight:800;margin-bottom:10px;
+}
+.sol-1 .sol-num{background:var(--green-d);color:var(--green)}
+.sol-2 .sol-num{background:var(--blue-d);color:var(--blue)}
+.sol-3 .sol-num{background:var(--amber-d);color:var(--amber)}
+.sol-title{font-size:.9rem;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.sol-1 .sol-title{color:var(--green)}
+.sol-2 .sol-title{color:var(--blue)}
+.sol-3 .sol-title{color:var(--amber)}
+.sol-desc{font-size:.8rem;color:var(--muted);line-height:1.7;margin-bottom:12px}
+.sol-steps{list-style:none;display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.sol-steps li{display:flex;align-items:flex-start;gap:7px;font-size:.8rem;color:var(--muted);line-height:1.6}
+.step-num{
+  width:18px;height:18px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;font-size:.65rem;font-weight:700;margin-top:2px;
+}
+.sol-1 .step-num{background:rgba(52,211,153,.15);color:var(--green)}
+.sol-2 .step-num{background:var(--blue-d);color:var(--blue)}
+.sol-3 .step-num{background:var(--amber-d);color:var(--amber)}
+.sol-steps li strong{color:var(--text)}
+.sol-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 8px;border-radius:999px;font-size:.7rem;font-weight:700;
+}
+.badge-recommend{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.25);color:var(--green)}
+.badge-easy{background:rgba(91,156,246,.12);border:1px solid rgba(91,156,246,.25);color:var(--blue)}
+.badge-instant{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.25);color:var(--amber)}
+
+/* URL input section */
+.url-section{
+  background:rgba(91,156,246,.06);
+  border:1px solid rgba(91,156,246,.2);
+  border-radius:var(--r);padding:16px 18px;
+}
+.url-section-title{font-size:.85rem;font-weight:700;color:var(--blue);margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.url-row{display:flex;gap:8px;flex-wrap:wrap}
+.url-row input{
+  flex:1;min-width:240px;padding:9px 13px;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:var(--rsm);color:var(--text);font-family:var(--fd);font-size:.83rem;outline:none;
+  transition:var(--tr);
+}
+.url-row input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,156,246,.12)}
+.url-row input::placeholder{color:var(--muted2)}
+.url-hint{font-size:.74rem;color:var(--muted2);margin-top:7px;line-height:1.6}
+.url-hint code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:3px;font-size:.72rem;color:#93c5fd}
+
+/* Current data status */
+.cors-status{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  background:rgba(52,211,153,.05);border:1px solid rgba(52,211,153,.15);
+  border-radius:var(--r);padding:12px 16px;
+}
+.cors-status-l{display:flex;align-items:center;gap:8px;font-size:.83rem;color:var(--muted)}
+.cors-status-l i{color:var(--green)}
 
 /* ── Stats ── */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:18px}
@@ -83,7 +186,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .sc:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:var(--shm)}
 .sc::before{content:'';position:absolute;top:-40px;right:-40px;width:110px;height:110px;border-radius:50%;opacity:.07}
 .sc-b::before{background:var(--blue)}.sc-g::before{background:var(--green)}
-.sc-r::before{background:var(--red)} .sc-t::before{background:var(--teal)}
+.sc-r::before{background:var(--red)}.sc-t::before{background:var(--teal)}
 .sc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:13px}
 .sc-ico{width:40px;height:40px;border-radius:var(--rsm);display:grid;place-items:center;font-size:16px}
 .sc-b .sc-ico{background:var(--blue-d);color:var(--blue)}
@@ -97,7 +200,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .sc-t .sc-badge{background:var(--teal-d);color:var(--teal)}
 .sc-val{font-family:var(--fh);font-size:2.5rem;letter-spacing:.02em;line-height:1;margin-bottom:3px}
 .sc-b .sc-val{color:var(--blue)}.sc-g .sc-val{color:var(--green)}
-.sc-r .sc-val{color:var(--red)} .sc-t .sc-val{color:var(--teal)}
+.sc-r .sc-val{color:var(--red)}.sc-t .sc-val{color:var(--teal)}
 .sc-lbl{font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .bar-track{height:4px;background:rgba(255,255,255,0.06);border-radius:999px;overflow:hidden;margin-top:11px}
 .bar-fill{height:100%;border-radius:999px;transition:width 1.2s cubic-bezier(.4,0,.2,1);width:0%}
@@ -116,22 +219,13 @@ body::after{content:'';position:fixed;inset:0;z-index:0;
 .donut-mid-v{font-family:var(--fh);font-size:2rem;color:var(--teal);line-height:1}
 .donut-mid-l{font-size:.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 
-/* ── Info Banner ── */
+/* ── Info bar ── */
 .info-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border2);border-radius:var(--r);padding:12px 16px;margin-bottom:18px;font-size:.79rem;color:var(--muted)}
 .info-bar i{color:var(--blue);flex-shrink:0}
 .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;background:var(--blue-d);border:1px solid rgba(91,156,246,.2);border-radius:999px;color:var(--blue);font-size:.74rem;font-weight:600}
 .chip-g{background:var(--green-d);border-color:rgba(52,211,153,.2);color:var(--green)}
 
-/* ── Alert banner ── */
-.alert{display:none;align-items:flex-start;gap:11px;padding:14px 16px;border-radius:var(--r);margin-bottom:16px;font-size:.83rem}
-.alert-warn{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.25);color:#fde68a}
-.alert-err {background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.25);color:#fca5a5}
-.alert-ok  {background:rgba(52,211,153,.07); border:1px solid rgba(52,211,153,.25); color:#6ee7b7}
-.alert i{flex-shrink:0;margin-top:2px}
-.alert a{color:inherit;text-decoration:underline;opacity:.85}
-.alert code{background:rgba(255,255,255,.1);padding:1px 5px;border-radius:4px;font-size:.78rem}
-
-/* ── Table section ── */
+/* ── Table ── */
 .tbl-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden}
 .tbl-ctrl{padding:16px 18px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:9px;border-bottom:1px solid var(--border)}
 .srch{position:relative;flex:1;min-width:190px}
@@ -144,16 +238,14 @@ select.fsel:focus{border-color:var(--blue)}
 select.fsel option{background:#1e293b}
 .ctrl-r{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
 .tbl-meta{padding:7px 18px 10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.77rem;color:var(--muted)}
-.tbl-meta-l{display:flex;align-items:center;gap:6px}
-.tbl-meta-l i{color:var(--teal);font-size:10px}
+.tbl-meta i{color:var(--teal);font-size:10px;margin-right:4px}
 .tbl-scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
 thead{background:rgba(91,156,246,.07);border-bottom:1px solid rgba(91,156,246,.14)}
 th{padding:12px 15px;text-align:left;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap;transition:color .15s}
-th:hover{color:var(--text)}
-th.th-act{color:var(--blue)}
+th:hover{color:var(--text)}th.th-a{color:var(--blue)}
 th .sa{display:inline-block;margin-left:4px;font-size:10px;opacity:.3;transition:opacity .15s}
-th.th-act .sa{opacity:1}
+th.th-a .sa{opacity:1}
 tbody tr{border-bottom:1px solid rgba(255,255,255,.038);transition:background .12s}
 tbody tr:last-child{border-bottom:none}
 tbody tr:hover{background:rgba(255,255,255,.022)}
@@ -164,21 +256,15 @@ td{padding:11px 15px;vertical-align:middle;font-size:.84rem}
 .ktag{display:inline-block;padding:2px 9px;background:var(--violet-d);border:1px solid rgba(167,139,250,.2);border-radius:6px;font-size:.74rem;font-weight:700;color:var(--violet);white-space:nowrap}
 .sv{font-family:var(--fh);font-size:1.1rem;letter-spacing:.02em}
 .sh{color:var(--green)}.sm{color:var(--amber)}.sl{color:var(--red)}.sn{color:var(--muted2);font-family:var(--fd);font-size:.79rem}
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;white-space:nowrap}
 .b-l{background:var(--green-d);border:1px solid rgba(52,211,153,.3);color:var(--green)}
-.b-t{background:var(--red-d);  border:1px solid rgba(248,113,113,.3);color:var(--red)}
-.b-p{background:var(--amber-d);border:1px solid rgba(251,191,36,.3); color:var(--amber)}
-
-/* ── Skeleton ── */
+.b-t{background:var(--red-d);border:1px solid rgba(248,113,113,.3);color:var(--red)}
+.b-p{background:var(--amber-d);border:1px solid rgba(251,191,36,.3);color:var(--amber)}
 .sk{background:linear-gradient(90deg,rgba(255,255,255,.05) 25%,rgba(255,255,255,.09) 50%,rgba(255,255,255,.05) 75%);background-size:200% 100%;animation:shim 1.6s infinite linear;border-radius:5px}
 @keyframes shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
-
-/* ── Empty ── */
 .empty{padding:60px 20px;text-align:center}
 .empty i{font-size:2.6rem;color:var(--muted2);margin-bottom:13px;display:block}
 .empty p{color:var(--muted);font-size:.88rem}
-
-/* ── Pagination ── */
 .pag-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:13px 18px;border-top:1px solid var(--border)}
 .pag-info{font-size:.79rem;color:var(--muted)}
 .pag-btns{display:flex;gap:4px;flex-wrap:wrap}
@@ -186,8 +272,6 @@ td{padding:11px 15px;vertical-align:middle;font-size:.84rem}
 .pb:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
 .pb.act{background:var(--gp);border-color:transparent;color:#fff;font-weight:700;box-shadow:0 2px 12px rgba(91,156,246,.35)}
 .pb:disabled{opacity:.3;cursor:not-allowed}
-
-/* ── Toast ── */
 #tz{position:fixed;bottom:22px;right:22px;z-index:9999;display:flex;flex-direction:column;gap:7px;pointer-events:none}
 .toast{display:flex;align-items:center;gap:9px;padding:10px 15px;background:var(--card2);backdrop-filter:blur(16px);border:1px solid var(--border2);border-radius:var(--r);font-size:.82rem;box-shadow:var(--shm);animation:tIn .3s ease;pointer-events:all;max-width:340px}
 @keyframes tIn{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
@@ -195,18 +279,8 @@ td{padding:11px 15px;vertical-align:middle;font-size:.84rem}
 .t-er{border-color:rgba(248,113,113,.3);color:var(--red)}
 .t-in{border-color:rgba(91,156,246,.3);color:var(--blue)}
 .t-wn{border-color:rgba(251,191,36,.3);color:var(--amber)}
-
-/* ── Responsive ── */
-@media(max-width:600px){
-  .td-nisn,.td-no{display:none}
-  th:nth-child(1),th:nth-child(2){display:none}
-}
-@media print{
-  body::before,body::after,.topbar .topbar-r,.tbl-ctrl,.pag-bar,#tz,.info-bar .ctrl-r{display:none!important}
-  body{background:#fff;color:#000}
-  .sc,.cc,.tbl-wrap{background:#fff!important;border:1px solid #ccc!important;box-shadow:none!important}
-  .sc-val,.brand-name{color:#1e40af!important;-webkit-text-fill-color:#1e40af!important}
-}
+@media(max-width:600px){.td-nisn,.td-no{display:none}th:nth-child(1),th:nth-child(2){display:none}}
+@media print{body::before,body::after,.topbar .topbar-r,.tbl-ctrl,.pag-bar,#tz,#corsGuide,.info-bar{display:none!important}body{background:#fff;color:#000}.sc,.cc,.tbl-wrap{background:#fff!important;border:1px solid #ccc!important}}
 </style>
 </head>
 <body>
@@ -222,43 +296,128 @@ td{padding:11px 15px;vertical-align:middle;font-size:.84rem}
     </div>
   </div>
   <div class="topbar-r">
-    <div class="pill" id="stPill"><div class="dot dot-load" id="stDot"></div><span id="stTxt">Memuat…</span></div>
+    <div class="pill"><div class="dot dot-load" id="stDot"></div><span id="stTxt">Memuat…</span></div>
     <button class="btn btn-p" onclick="manualRefresh()"><i class="fas fa-rotate-right" id="rfIco"></i> Refresh</button>
     <button class="btn btn-g" onclick="exportPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
     <button class="btn btn-g" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
   </div>
 </div>
 
-<!-- ════ ALERTS ════ -->
-<div class="alert alert-ok" id="altOk"><i class="fas fa-circle-check"></i><span id="altOkMsg"></span></div>
-<div class="alert alert-warn" id="altWarn"><i class="fas fa-triangle-exclamation"></i>
-  <div>
-    <strong>Menggunakan data statis (140 siswa)</strong> — Gagal mengambil data live dari Google Sheets karena pembatasan CORS browser.<br>
-    <strong>Cara Memperbaiki:</strong>
-    <ol style="margin:.5rem 0 .5rem 1.2rem;line-height:1.9">
-      <li>Buka Google Sheets → <strong>File → Bagikan → Publikasikan ke web</strong></li>
-      <li>Pilih sheet <em>Rekap Nilai Kelulusan</em>, format <strong>Nilai yang Dipisahkan Koma (.csv)</strong></li>
-      <li>Klik <strong>Publikasikan</strong> → Salin URL yang muncul</li>
-      <li>Atau gunakan tombol <strong>"Muat dari URL"</strong> di bawah untuk paste URL CSV</li>
-    </ol>
-    <button class="btn btn-g" style="font-size:.78rem;padding:5px 11px;margin-top:3px" onclick="showUrlInput()"><i class="fas fa-link"></i> Muat dari URL CSV</button>
+<!-- ════ CORS GUIDE ════ -->
+<div id="corsGuide">
+  <div class="cors-header">
+    <div class="cors-title">
+      <i class="fas fa-circle-exclamation"></i>
+      <span>Kenapa data tidak bisa langsung dari Google Sheets?</span>
+    </div>
+    <button class="btn btn-g" style="font-size:.77rem;padding:5px 11px" onclick="toggleGuide()">
+      <i class="fas fa-chevron-up" id="guideChevron"></i> Sembunyikan
+    </button>
   </div>
-</div>
-<div class="alert alert-err" id="altErr"><i class="fas fa-circle-xmark"></i><span id="altErrMsg"></span></div>
 
-<!-- URL input panel (hidden by default) -->
-<div id="urlPanel" style="display:none;background:var(--card2);border:1px solid var(--border2);border-radius:var(--r);padding:14px 16px;margin-bottom:16px">
-  <div style="font-size:.82rem;color:var(--muted);margin-bottom:8px"><i class="fas fa-link" style="color:var(--blue);margin-right:6px"></i><strong style="color:var(--text)">Masukkan URL CSV Google Sheets</strong></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <input id="urlInput" type="text" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
-      style="flex:1;min-width:240px;padding:9px 12px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--rsm);color:var(--text);font-family:var(--fd);font-size:.83rem;outline:none">
-    <button class="btn btn-p" onclick="loadFromCustomUrl()"><i class="fas fa-cloud-arrow-down"></i> Muat Data</button>
-    <button class="btn btn-g" onclick="document.getElementById('urlPanel').style.display='none'"><i class="fas fa-xmark"></i></button>
-  </div>
-  <div style="font-size:.73rem;color:var(--muted2);margin-top:7px">
-    Format URL: <code style="background:rgba(255,255,255,.08);padding:1px 5px;border-radius:3px">https://docs.google.com/spreadsheets/d/e/XXXX/pub?gid=YYYY&single=true&output=csv</code>
-  </div>
-</div>
+  <div class="cors-body" id="guideBody">
+
+    <!-- Penjelasan CORS -->
+    <div class="cors-explain">
+      <strong>Apa itu CORS dan kenapa memblokir?</strong><br>
+      CORS (<em>Cross-Origin Resource Sharing</em>) adalah <strong>fitur keamanan bawaan browser</strong> yang
+      mencegah sebuah halaman web mengambil data dari domain/server yang berbeda tanpa izin.
+      <br><br>
+      Saat file HTML dibuka dari komputer Anda (<code style="background:rgba(255,255,255,.08);padding:1px 5px;border-radius:3px">file:///C:/Users/.../dashboard.html</code>),
+      browser menganggap halaman tersebut berada di domain <code style="background:rgba(255,255,255,.08);padding:1px 5px;border-radius:3px">null</code> —
+      bukan <code style="background:rgba(255,255,255,.08);padding:1px 5px;border-radius:3px">https://</code>.
+      Karena itu, <strong>semua request ke internet diblokir</strong>, termasuk ke Google Sheets maupun proxy apapun.
+      <div class="cors-analogy">
+        💡 <strong>Analogi:</strong> Seperti seseorang tanpa kartu identitas yang mencoba masuk ke gedung — 
+        satpam (browser) menolak masuk meski tujuannya baik, karena tidak ada identitas yang sah.
+        Solusinya: beri kartu identitas (hosting via <code>https://</code>).
+      </div>
+    </div>
+
+    <!-- Solusi -->
+    <div style="font-size:.84rem;font-weight:700;color:var(--text);margin-bottom:2px">
+      <i class="fas fa-lightbulb" style="color:var(--amber);margin-right:6px"></i>
+      3 Cara Memperbaiki (pilih salah satu):
+    </div>
+    <div class="cors-solutions">
+
+      <!-- Solusi 1: Netlify Drop -->
+      <div class="sol-card sol-1">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="sol-num">1</div>
+          <span class="sol-badge badge-recommend"><i class="fas fa-star" style="font-size:.6rem"></i> Paling Mudah</span>
+        </div>
+        <div class="sol-title"><i class="fas fa-cloud-arrow-up"></i> Upload ke Netlify Drop</div>
+        <div class="sol-desc">Seret file HTML ke website Netlify, langsung jadi link <code style="background:rgba(255,255,255,.08);padding:1px 4px;border-radius:3px">https://</code> dalam 30 detik. Gratis selamanya.</div>
+        <ol class="sol-steps">
+          <li><span class="step-num">1</span><span>Buka <strong>app.netlify.com/drop</strong> di browser</span></li>
+          <li><span class="step-num">2</span><span>Seret &amp; lepas file <strong>dashboard.html</strong> ke halaman tersebut</span></li>
+          <li><span class="step-num">3</span><span>Tunggu beberapa detik → dapat link <strong>https://xxxx.netlify.app</strong></span></li>
+          <li><span class="step-num">4</span><span>Buka link tersebut → data Google Sheets <strong>langsung terhubung</strong> ✓</span></li>
+        </ol>
+        <a class="btn btn-green" href="https://app.netlify.com/drop" target="_blank" rel="noopener" style="font-size:.78rem;padding:6px 12px">
+          <i class="fas fa-arrow-up-right-from-square"></i> Buka Netlify Drop
+        </a>
+      </div>
+
+      <!-- Solusi 2: GitHub Pages -->
+      <div class="sol-card sol-2">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="sol-num">2</div>
+          <span class="sol-badge badge-easy"><i class="fas fa-thumbs-up" style="font-size:.6rem"></i> Gratis &amp; Permanen</span>
+        </div>
+        <div class="sol-title"><i class="fab fa-github"></i> Upload ke GitHub Pages</div>
+        <div class="sol-desc">Hosting gratis dari GitHub. Cocok jika ingin link permanen yang bisa diperbarui kapan saja.</div>
+        <ol class="sol-steps">
+          <li><span class="step-num">1</span><span>Daftar / login di <strong>github.com</strong></span></li>
+          <li><span class="step-num">2</span><span>Buat repository baru → Upload file HTML, <strong>rename jadi <code style="background:rgba(255,255,255,.08);padding:0 4px;border-radius:2px">index.html</code></strong></span></li>
+          <li><span class="step-num">3</span><span>Settings → Pages → Source: <strong>main branch</strong> → Save</span></li>
+          <li><span class="step-num">4</span><span>Link: <strong>https://username.github.io/repo</strong> siap diakses ✓</span></li>
+        </ol>
+        <a class="btn btn-p" href="https://github.com/new" target="_blank" rel="noopener" style="font-size:.78rem;padding:6px 12px">
+          <i class="fab fa-github"></i> Buka GitHub
+        </a>
+      </div>
+
+      <!-- Solusi 3: Tempel URL CSV -->
+      <div class="sol-card sol-3">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="sol-num">3</div>
+          <span class="sol-badge badge-instant"><i class="fas fa-bolt" style="font-size:.6rem"></i> Sekarang Juga</span>
+        </div>
+        <div class="sol-title"><i class="fas fa-link"></i> Tempel URL CSV Langsung</div>
+        <div class="sol-desc">Masukkan URL CSV Google Sheets Anda di bawah. Dashboard akan mencoba beberapa cara untuk mengambil data.</div>
+        <ol class="sol-steps">
+          <li><span class="step-num">1</span><span>Buka Google Sheets → <strong>File → Bagikan → Publikasikan ke web</strong></span></li>
+          <li><span class="step-num">2</span><span>Pilih sheet &amp; format <strong>CSV</strong> → klik <strong>Publikasikan</strong></span></li>
+          <li><span class="step-num">3</span><span>Salin URL CSV yang muncul → tempel di kolom di bawah</span></li>
+        </ol>
+        <div class="url-section" style="margin-top:0;background:rgba(251,191,36,.05);border-color:rgba(251,191,36,.2)">
+          <div class="url-row">
+            <input id="urlInput" type="text" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+            <button class="btn btn-amber" onclick="loadFromUrl()"><i class="fas fa-cloud-arrow-down"></i> Muat</button>
+          </div>
+          <div class="url-hint">
+            URL harus diakhiri dengan <code>&output=csv</code> agar bisa dibaca sebagai data
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /cors-solutions -->
+
+    <!-- Status saat ini -->
+    <div class="cors-status">
+      <div class="cors-status-l">
+        <i class="fas fa-database"></i>
+        <span>Data saat ini: <strong id="srcLabel" style="color:var(--text)">Memuat…</strong></span>
+        <span style="color:var(--muted2)">·</span>
+        <span id="srcCount" style="color:var(--muted)">—</span>
+      </div>
+      <span id="updLabel" style="font-size:.75rem;color:var(--muted2)">—</span>
+    </div>
+
+  </div><!-- /guideBody -->
+</div><!-- /corsGuide -->
 
 <!-- ════ STATS ════ -->
 <div class="stats-grid" id="stGrid">
@@ -288,7 +447,6 @@ td{padding:11px 15px;vertical-align:middle;font-size:.84rem}
   <span class="chip"><i class="fas fa-tools"></i>UKK 20%</span>
   <span class="chip"><i class="fas fa-file-pen"></i>US 15%</span>
   <span class="chip chip-g"><i class="fas fa-star"></i>Min Lulus: 70.00</span>
-  <span style="margin-left:auto;font-size:.73rem;color:var(--muted2)" id="srcLbl">—</span>
 </div>
 
 <!-- ════ TABLE ════ -->
@@ -315,7 +473,7 @@ td{padding:11px 15px;vertical-align:middle;font-size:.84rem}
     </div>
   </div>
   <div class="tbl-meta">
-    <div class="tbl-meta-l"><i class="fas fa-clock"></i><span id="updTxt">Memuat…</span></div>
+    <div><i class="fas fa-clock"></i><span id="updTxt">—</span></div>
     <div id="filtInfo" style="color:var(--muted2);font-size:.74rem"></div>
   </div>
   <div class="tbl-scroll">
@@ -337,423 +495,231 @@ td{padding:11px 15px;vertical-align:middle;font-size:.84rem}
   </div>
 </div>
 
-</div></div><!-- /wrap /app -->
+</div></div>
 <div id="tz"></div>
 
 <script>
 'use strict';
-/* ════════════════════════════════════════════════════════════════
-   CONFIG
-════════════════════════════════════════════════════════════════ */
-const CFG = {
-  // ── Strategi fetch berurutan: coba satu per satu sampai berhasil ──
-  STRATEGIES: [
-    // 1. Langsung CSV (berhasil jika sheet publish + CORS diizinkan / deployed via server)
-    {
-      name: 'Direct CSV',
-      url: () => 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSh-qsmPwZWrqtwpbSoIVpFi4tTfN6zk0mkd9JImUVwx_UQ3iVK8g9uF_FV8jwmLz6X0QQVSPYHCghF/pub?gid=1868335322&single=true&output=csv&t=' + Date.now(),
-      parse: 'csv',
-    },
-    // 2. allorigins.win – CORS proxy gratis
-    {
-      name: 'allorigins proxy',
-      url: () => 'https://api.allorigins.win/get?url=' + encodeURIComponent('https://docs.google.com/spreadsheets/d/e/2PACX-1vSh-qsmPwZWrqtwpbSoIVpFi4tTfN6zk0mkd9JImUVwx_UQ3iVK8g9uF_FV8jwmLz6X0QQVSPYHCghF/pub?gid=1868335322&single=true&output=csv'),
-      parse: 'allorigins',
-    },
-    // 3. corsproxy.io
-    {
-      name: 'corsproxy.io',
-      url: () => 'https://corsproxy.io/?' + encodeURIComponent('https://docs.google.com/spreadsheets/d/e/2PACX-1vSh-qsmPwZWrqtwpbSoIVpFi4tTfN6zk0mkd9JImUVwx_UQ3iVK8g9uF_FV8jwmLz6X0QQVSPYHCghF/pub?gid=1868335322&single=true&output=csv'),
-      parse: 'csv',
-    },
-    // 4. Parse HTML publik (pubhtml) via allorigins
-    {
-      name: 'HTML parser via allorigins',
-      url: () => 'https://api.allorigins.win/get?url=' + encodeURIComponent('https://docs.google.com/spreadsheets/d/e/2PACX-1vSh-qsmPwZWrqtwpbSoIVpFi4tTfN6zk0mkd9JImUVwx_UQ3iVK8g9uF_FV8jwmLz6X0QQVSPYHCghF/pubhtml?gid=1868335322&single=true'),
-      parse: 'html',
-    },
-  ],
-  REFRESH_MS: 60000,
-  NILAI_MIN:  70.00,
+/* ═══════════════ CONFIG ═══════════════ */
+const CFG={
+  CSV_BASE:'https://docs.google.com/spreadsheets/d/e/2PACX-1vSh-qsmPwZWrqtwpbSoIVpFi4tTfN6zk0mkd9JImUVwx_UQ3iVK8g9uF_FV8jwmLz6X0QQVSPYHCghF/pub?gid=1868335322&single=true&output=csv',
+  REFRESH_MS:60000,
+  NILAI_MIN:70,
 };
+let S={raw:[],filtered:[],page:1,perPage:15,sortCol:'no',sortDir:'asc',loading:false,lastFetch:null,source:'—'};
+let CH={donut:null,bar:null}, rfTimer=null, customUrl=null, guideOpen=true;
 
-/* ════════════════════════════════════════════════════════════════
-   STATE
-════════════════════════════════════════════════════════════════ */
-let S = {
-  raw:[], filtered:[], page:1, perPage:15,
-  sortCol:'no', sortDir:'asc', loading:false, lastFetch:null, source:'—',
-};
-let CH = { donut:null, bar:null };
-let rfTimer = null;
-let customCsvUrl = null;
-
-/* ════════════════════════════════════════════════════════════════
-   FETCH STRATEGIES
-════════════════════════════════════════════════════════════════ */
-async function tryFetch(strategy) {
-  const res = await fetch(strategy.url(), { cache:'no-store' });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-
-  if (strategy.parse === 'csv') {
-    const text = await res.text();
-    if (!text || text.length < 50) throw new Error('Response kosong');
-    return parseCSV(text);
-  }
-
-  if (strategy.parse === 'allorigins') {
-    const json = await res.json();
-    if (!json.contents || json.contents.length < 50) throw new Error('Response allorigins kosong');
-    // Auto-detect: CSV or HTML?
-    const c = json.contents.trim();
-    if (c.startsWith('<')) return parseHTML(c);
-    return parseCSV(c);
-  }
-
-  if (strategy.parse === 'html') {
-    const json = await res.json();
-    if (!json.contents) throw new Error('Konten HTML kosong');
-    return parseHTML(json.contents);
-  }
-
-  throw new Error('Unknown parse strategy');
+/* ═══════════════ GUIDE TOGGLE ═══════════════ */
+function toggleGuide(){
+  guideOpen=!guideOpen;
+  document.getElementById('guideBody').style.display=guideOpen?'flex':'none';
+  document.getElementById('guideChevron').className='fas fa-chevron-'+(guideOpen?'up':'down');
 }
 
-async function loadData() {
-  if (S.loading) return;
-  S.loading = true;
-  setStatus('load');
-  showSkeleton();
-  hideAlerts();
-
-  // Jika ada custom URL dari user, coba itu dulu
-  if (customCsvUrl) {
-    try {
-      const data = await tryCustomUrl(customCsvUrl);
-      if (data && data.length > 0) {
-        S.raw = data; S.lastFetch = new Date();
-        S.source = 'Custom URL (live)';
-        setStatus('ok');
-        showAlert('ok', `✓ ${data.length} siswa berhasil dimuat dari URL kustom.`);
-        toast(`${data.length} data berhasil dimuat!`, 'ok');
-        S.loading = false; renderAll(); return;
-      }
-    } catch(e) { console.warn('Custom URL fail:', e.message); }
-  }
-
-  let lastErr = '';
-  for (const strategy of CFG.STRATEGIES) {
-    try {
-      console.log(`[Fetch] Mencoba: ${strategy.name}…`);
-      const data = await Promise.race([
-        tryFetch(strategy),
-        new Promise((_,rej) => setTimeout(() => rej(new Error('Timeout 8s')), 8000)),
-      ]);
-      if (!data || data.length === 0) throw new Error('Data kosong');
-      S.raw = data; S.lastFetch = new Date();
-      S.source = `Google Sheets via ${strategy.name}`;
-      setStatus('ok');
-      showAlert('ok', `✓ ${data.length} data siswa berhasil dimuat. (${strategy.name})`);
-      toast(`${data.length} siswa berhasil dimuat via ${strategy.name}!`, 'ok');
-      S.loading = false; renderAll(); return;
-    } catch(e) {
-      console.warn(`[Fetch] ${strategy.name} gagal:`, e.message);
-      lastErr = e.message;
-    }
-  }
-
-  // Semua strategi gagal → fallback statis
-  console.warn('[Fetch] Semua strategi gagal, menggunakan data statis.');
-  S.raw = STATIC_DATA; S.lastFetch = new Date();
-  S.source = 'Data Statis (fallback)';
-  setStatus('warn');
-  showAlert('warn');
-  toast('Data statis ditampilkan. CORS memblokir semua proxy.', 'wn');
-  S.loading = false; renderAll();
+/* ═══════════════ FETCH (multi-strategy) ═══════════════ */
+async function fetchWithTimeout(url,ms=8000){
+  const ctrl=new AbortController();
+  const tid=setTimeout(()=>ctrl.abort(),ms);
+  try{ const r=await fetch(url,{signal:ctrl.signal,cache:'no-store'}); clearTimeout(tid); return r; }
+  catch(e){ clearTimeout(tid); throw e; }
 }
 
-async function tryCustomUrl(url) {
-  // Coba langsung, lalu via proxy
-  const tries = [
-    async () => {
-      const r = await fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache:'no-store'});
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return parseCSV(await r.text());
-    },
-    async () => {
-      const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(url), {cache:'no-store'});
-      if (!r.ok) throw new Error('allorigins HTTP ' + r.status);
-      const j = await r.json();
-      const c = j.contents || '';
-      return c.startsWith('<') ? parseHTML(c) : parseCSV(c);
-    },
-    async () => {
-      const r = await fetch('https://corsproxy.io/?' + encodeURIComponent(url), {cache:'no-store'});
-      if (!r.ok) throw new Error('corsproxy HTTP ' + r.status);
-      return parseCSV(await r.text());
-    },
+async function tryGetCSV(csvUrl){
+  const proxies=[
+    // Direct (berhasil jika dibuka via http/https server)
+    async()=>{ const r=await fetchWithTimeout(csvUrl+'&t='+Date.now()); if(!r.ok) throw new Error('HTTP '+r.status); const t=await r.text(); if(t.length<50) throw new Error('kosong'); return t; },
+    // allorigins.win
+    async()=>{ const r=await fetchWithTimeout('https://api.allorigins.win/get?url='+encodeURIComponent(csvUrl)); if(!r.ok) throw new Error('ao HTTP '+r.status); const j=await r.json(); if(!j.contents||j.contents.length<30) throw new Error('ao kosong'); return j.contents.trim().startsWith('<')?null:j.contents; },
+    // corsproxy.io
+    async()=>{ const r=await fetchWithTimeout('https://corsproxy.io/?'+encodeURIComponent(csvUrl)); if(!r.ok) throw new Error('cp HTTP '+r.status); const t=await r.text(); if(t.length<50) throw new Error('cp kosong'); return t; },
+    // thingproxy
+    async()=>{ const r=await fetchWithTimeout('https://thingproxy.freeboard.io/fetch/'+csvUrl); if(!r.ok) throw new Error('tp HTTP '+r.status); const t=await r.text(); if(t.length<50) throw new Error('tp kosong'); return t; },
   ];
-  for (const fn of tries) {
-    try {
-      const d = await Promise.race([fn(), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),8000))]);
-      if (d && d.length > 0) return d;
-    } catch(e) { console.warn('custom url try:', e.message); }
+  for(const fn of proxies){
+    try{ const csv=await fn(); if(csv){ const d=parseCSV(csv); if(d.length>0) return {data:d,via:fn.toString().match(/\/\/ ([^\n]+)/)?.[1]||'proxy'}; } }
+    catch(e){ console.warn('[proxy fail]',e.message); }
   }
-  throw new Error('Semua cara gagal untuk URL kustom');
+  return null;
 }
 
-/* ════════════════════════════════════════════════════════════════
-   PARSERS
-════════════════════════════════════════════════════════════════ */
-function parseCSV(raw) {
-  const lines = raw.replace(/\r/g,'').split('\n');
-  let hIdx = -1;
-  for (let i = 0; i < Math.min(15, lines.length); i++) {
-    const l = lines[i].toLowerCase();
-    if ((l.includes('nisn') || l.includes('nama')) && l.includes(',')) { hIdx = i; break; }
+async function loadData(forceCsv){
+  if(S.loading) return;
+  S.loading=true; setStatus('load'); showSkel(); 
+  const csvUrl=forceCsv||customUrl||CFG.CSV_BASE;
+  const res=await tryGetCSV(csvUrl);
+  if(res&&res.data.length>0){
+    S.raw=res.data; S.lastFetch=new Date();
+    S.source='Google Sheets ('+res.via+')';
+    setStatus('ok'); toast(res.data.length+' data berhasil dimuat live!','ok');
+    // Sembunyikan guide jika berhasil
+    setTimeout(()=>{ document.getElementById('corsGuide').style.display='none'; },2000);
+  } else {
+    S.raw=STATIC_DATA; S.lastFetch=new Date();
+    S.source='Data Statis (bawaan)';
+    setStatus('warn'); 
+    toast('Menampilkan data bawaan. Upload ke Netlify agar live.','wn');
   }
-  if (hIdx < 0) hIdx = 0;
-
-  const headers = csvSplit(lines[hIdx]).map(h =>
-    h.trim().toLowerCase().replace(/[^a-z0-9/ ]/g,'').trim()
-  );
-
-  const rows = [];
-  for (let i = hIdx + 1; i < lines.length; i++) {
-    const cols = csvSplit(lines[i]);
-    if (cols.every(c => !c.trim())) continue;
-    const o = {}; headers.forEach((h,j) => { o[h] = (cols[j]||'').trim(); });
-
-    const nisn  = o['nisn']||o['nis  nisn']||o['nis/nisn']||'';
-    const nama  = o['nama siswa']||o['nama']||'';
-    const kelas = o['kelas  jurusan']||o['kelas / jurusan']||o['kelas']||o['jurusan']||'';
-    const nRaw  = o['nilai akhir']||o['nilaiakhir']||o['hasil akhir']||'';
-    const n     = parseFloat(nRaw.replace(',','.'));
-    const sRaw  = (o['status kelulusan']||o['status']||'').toUpperCase().trim();
-    let status  = 'PENDING';
-    if (sRaw === 'LULUS') status = 'LULUS';
-    else if (sRaw.includes('TIDAK')) status = 'TIDAK LULUS';
-    if (!nama) continue;
-    rows.push({ nisn, nama, kelas, nilaiAkhir: isNaN(n)?null:n, status });
-  }
-  return rows.map((d,i) => ({ no:i+1, ...d }));
+  S.loading=false; renderAll();
 }
 
-function csvSplit(line) {
-  const out=[]; let cur=''; let inQ=false;
-  for (const ch of (line||'')) {
-    if (ch==='"') inQ=!inQ;
-    else if (ch===','&&!inQ) { out.push(cur); cur=''; }
+/* ═══════════════ PARSERS ═══════════════ */
+function parseCSV(raw){
+  const lines=raw.replace(/\r/g,'').split('\n');
+  let hIdx=-1;
+  for(let i=0;i<Math.min(15,lines.length);i++){
+    const l=lines[i].toLowerCase();
+    if((l.includes('nisn')||l.includes('nama'))&&l.includes(',')){ hIdx=i; break; }
+  }
+  if(hIdx<0) hIdx=0;
+  const headers=csvSplit(lines[hIdx]).map(h=>h.trim().toLowerCase().replace(/[^a-z0-9/ ]/g,'').trim());
+  const rows=[];
+  for(let i=hIdx+1;i<lines.length;i++){
+    const cols=csvSplit(lines[i]);
+    if(cols.every(c=>!c.trim())) continue;
+    const o={}; headers.forEach((h,j)=>{ o[h]=(cols[j]||'').trim(); });
+    const nisn=o['nisn']||o['nis  nisn']||o['nis/nisn']||'';
+    const nama=o['nama siswa']||o['nama']||'';
+    const kelas=o['kelas  jurusan']||o['kelas / jurusan']||o['kelas']||o['jurusan']||'';
+    const nRaw=o['nilai akhir']||o['nilaiakhir']||o['hasil akhir']||'';
+    const n=parseFloat(nRaw.replace(',','.'));
+    const sRaw=(o['status kelulusan']||o['status']||'').toUpperCase().trim();
+    let status='PENDING';
+    if(sRaw==='LULUS') status='LULUS';
+    else if(sRaw.includes('TIDAK')) status='TIDAK LULUS';
+    if(!nama) continue;
+    rows.push({nisn,nama,kelas,nilaiAkhir:isNaN(n)?null:n,status});
+  }
+  return rows.map((d,i)=>({no:i+1,...d}));
+}
+function csvSplit(line){
+  const out=[];let cur='';let inQ=false;
+  for(const ch of(line||'')){
+    if(ch==='"') inQ=!inQ;
+    else if(ch===','&&!inQ){out.push(cur);cur='';}
     else cur+=ch;
   }
   out.push(cur); return out;
 }
 
-function parseHTML(html) {
-  // Parse tabel dari HTML publik Google Sheets
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(html, 'text/html');
-  const tables = doc.querySelectorAll('table');
-  if (!tables.length) return [];
-
-  // Cari tabel yang punya kolom NISN / Nama
-  for (const tbl of tables) {
-    const rows = [...tbl.querySelectorAll('tr')];
-    if (rows.length < 3) continue;
-
-    // Cari header row
-    let hRow = -1;
-    for (let i = 0; i < Math.min(10, rows.length); i++) {
-      const txt = rows[i].textContent.toLowerCase();
-      if (txt.includes('nisn') || txt.includes('nama')) { hRow = i; break; }
-    }
-    if (hRow < 0) continue;
-
-    const headers = [...rows[hRow].querySelectorAll('td,th')]
-      .map(c => c.textContent.trim().toLowerCase().replace(/[^a-z0-9/ ]/g,'').trim());
-
-    const result = [];
-    for (let i = hRow + 1; i < rows.length; i++) {
-      const cells = [...rows[i].querySelectorAll('td,th')].map(c => c.textContent.trim());
-      if (cells.every(c => !c)) continue;
-      const o = {}; headers.forEach((h,j) => { o[h] = cells[j]||''; });
-
-      const nisn  = o['nisn']||o['nis  nisn']||'';
-      const nama  = o['nama siswa']||o['nama']||'';
-      const kelas = o['kelas  jurusan']||o['kelas / jurusan']||o['kelas']||o['jurusan']||'';
-      const nRaw  = o['nilai akhir']||o['nilaiakhir']||o['hasil akhir']||'';
-      const n     = parseFloat(nRaw.replace(',','.'));
-      const sRaw  = (o['status kelulusan']||o['status']||'').toUpperCase().trim();
-      let status  = 'PENDING';
-      if (sRaw === 'LULUS') status = 'LULUS';
-      else if (sRaw.includes('TIDAK')) status = 'TIDAK LULUS';
-      if (!nama) continue;
-      result.push({ nisn, nama, kelas, nilaiAkhir: isNaN(n)?null:n, status });
-    }
-    if (result.length > 0) return result.map((d,i) => ({ no:i+1, ...d }));
-  }
-  return [];
-}
-
-/* ════════════════════════════════════════════════════════════════
-   UI: ALERTS
-════════════════════════════════════════════════════════════════ */
-function hideAlerts() {
-  ['altOk','altWarn','altErr'].forEach(id => document.getElementById(id).style.display='none');
-}
-function showAlert(type, msg) {
-  hideAlerts();
-  if (type==='ok') {
-    const el=document.getElementById('altOk');
-    el.style.display='flex'; document.getElementById('altOkMsg').textContent=msg||'';
-    setTimeout(()=>el.style.display='none', 6000);
-  }
-  if (type==='warn') document.getElementById('altWarn').style.display='flex';
-  if (type==='err')  { document.getElementById('altErr').style.display='flex'; document.getElementById('altErrMsg').innerHTML=msg||''; }
-}
-
-/* ════════════════════════════════════════════════════════════════
-   UI: STATUS
-════════════════════════════════════════════════════════════════ */
-function setStatus(s) {
-  const dot=document.getElementById('stDot'), txt=document.getElementById('stTxt');
+/* ═══════════════ STATUS ═══════════════ */
+function setStatus(s){
+  const dot=document.getElementById('stDot'),txt=document.getElementById('stTxt');
   dot.className='dot';
-  const map={load:['dot-load','Memuat…'],ok:['dot-live','Live'],warn:['dot-warn','Fallback'],err:['dot-err','Error']};
-  const [cls,lbl]=map[s]||['dot-load','…'];
+  const m={load:['dot-load','Memuat…'],ok:['dot-live','Live ✓'],warn:['dot-warn','Data Statis'],err:['dot-err','Error']};
+  const[cls,lbl]=m[s]||['dot-load','…'];
   dot.classList.add(cls); txt.textContent=lbl;
-  document.getElementById('updTxt').textContent = S.lastFetch
-    ? 'Diperbarui: '+S.lastFetch.toLocaleString('id-ID',{hour12:false})
-    : 'Belum diperbarui';
-  document.getElementById('srcLbl').textContent = 'Sumber: '+S.source;
+  const ts=S.lastFetch?S.lastFetch.toLocaleString('id-ID',{hour12:false}):'—';
+  document.getElementById('updTxt').textContent='Diperbarui: '+ts;
+  document.getElementById('updLabel').textContent=ts==='—'?'':'Pukul '+ts;
+  const srcEl=document.getElementById('srcLabel');
+  const cntEl=document.getElementById('srcCount');
+  if(srcEl) srcEl.textContent=S.source;
+  if(cntEl) cntEl.textContent=S.raw.length+' siswa terdaftar';
 }
 
-/* ════════════════════════════════════════════════════════════════
-   SKELETON
-════════════════════════════════════════════════════════════════ */
-function showSkeleton() {
-  document.getElementById('tbody').innerHTML = Array(8).fill(`
-    <tr>
-      <td><div class="sk" style="height:13px;width:22px"></div></td>
-      <td><div class="sk" style="height:13px;width:85px"></div></td>
-      <td><div class="sk" style="height:13px;width:170px"></div></td>
-      <td><div class="sk" style="height:19px;width:65px;border-radius:6px"></div></td>
-      <td style="text-align:center"><div class="sk" style="height:16px;width:45px;margin:0 auto"></div></td>
-      <td><div class="sk" style="height:21px;width:85px;border-radius:999px"></div></td>
-    </tr>`).join('');
+/* ═══════════════ SKELETON ═══════════════ */
+function showSkel(){
+  document.getElementById('tbody').innerHTML=Array(8).fill(`<tr>
+    <td><div class="sk" style="height:13px;width:22px"></div></td>
+    <td><div class="sk" style="height:13px;width:85px"></div></td>
+    <td><div class="sk" style="height:13px;width:170px"></div></td>
+    <td><div class="sk" style="height:19px;width:65px;border-radius:6px"></div></td>
+    <td style="text-align:center"><div class="sk" style="height:16px;width:45px;margin:0 auto"></div></td>
+    <td><div class="sk" style="height:21px;width:85px;border-radius:999px"></div></td>
+  </tr>`).join('');
 }
 
-/* ════════════════════════════════════════════════════════════════
-   STATS
-════════════════════════════════════════════════════════════════ */
-function stats(data) {
-  const total=data.length, lulus=data.filter(d=>d.status==='LULUS').length;
-  const tidak=data.filter(d=>d.status==='TIDAK LULUS').length;
-  const dinilai=lulus+tidak, pct=dinilai>0?(lulus/dinilai)*100:0;
-  return {total,lulus,tidak,dinilai,pct};
+/* ═══════════════ STATS ═══════════════ */
+function getStats(d){
+  const total=d.length,lulus=d.filter(x=>x.status==='LULUS').length;
+  const tidak=d.filter(x=>x.status==='TIDAK LULUS').length;
+  const pct=(lulus+tidak)>0?(lulus/(lulus+tidak))*100:0;
+  return{total,lulus,tidak,pct};
 }
-
-function renderStats() {
-  const {total,lulus,tidak,pct}=stats(S.raw);
+function renderStats(){
+  const{total,lulus,tidak,pct}=getStats(S.raw);
   document.getElementById('stGrid').innerHTML=`
     <div class="sc sc-b">
-      <div class="sc-top"><div class="sc-ico"><i class="fas fa-users"></i></div>
-      <span class="sc-badge">${total} siswa</span></div>
+      <div class="sc-top"><div class="sc-ico"><i class="fas fa-users"></i></div><span class="sc-badge">${total} siswa</span></div>
       <div class="sc-val">${total}</div><div class="sc-lbl">Total Siswa</div>
-      <div class="bar-track"><div class="bar-fill" id="bTotal" style="width:0%"></div></div>
-      <div class="bar-cap">Tahun Pelajaran 2025/2026</div>
+      <div class="bar-track"><div class="bar-fill" id="bT" style="width:100%"></div></div>
+      <div class="bar-cap">TP 2025/2026</div>
     </div>
     <div class="sc sc-g">
-      <div class="sc-top"><div class="sc-ico"><i class="fas fa-circle-check"></i></div>
-      <span class="sc-badge">${total>0?((lulus/total)*100).toFixed(1):0}% dari total</span></div>
+      <div class="sc-top"><div class="sc-ico"><i class="fas fa-circle-check"></i></div><span class="sc-badge">${total>0?((lulus/total)*100).toFixed(1):0}%</span></div>
       <div class="sc-val">${lulus}</div><div class="sc-lbl">Lulus</div>
-      <div class="bar-track"><div class="bar-fill" id="bLulus" style="width:0%"></div></div>
+      <div class="bar-track"><div class="bar-fill" id="bL" style="width:0%"></div></div>
       <div class="bar-cap">Nilai ≥ ${CFG.NILAI_MIN}</div>
     </div>
     <div class="sc sc-r">
-      <div class="sc-top"><div class="sc-ico"><i class="fas fa-circle-xmark"></i></div>
-      <span class="sc-badge">${total>0?((tidak/total)*100).toFixed(1):0}% dari total</span></div>
+      <div class="sc-top"><div class="sc-ico"><i class="fas fa-circle-xmark"></i></div><span class="sc-badge">${total>0?((tidak/total)*100).toFixed(1):0}%</span></div>
       <div class="sc-val">${tidak}</div><div class="sc-lbl">Tidak Lulus</div>
-      <div class="bar-track"><div class="bar-fill" id="bTidak" style="width:0%"></div></div>
+      <div class="bar-track"><div class="bar-fill" id="bTD" style="width:0%"></div></div>
       <div class="bar-cap">Nilai < ${CFG.NILAI_MIN}</div>
     </div>
     <div class="sc sc-t">
-      <div class="sc-top"><div class="sc-ico"><i class="fas fa-chart-pie"></i></div>
-      <span class="sc-badge">${pct.toFixed(1)}%</span></div>
+      <div class="sc-top"><div class="sc-ico"><i class="fas fa-chart-pie"></i></div><span class="sc-badge">${pct.toFixed(1)}%</span></div>
       <div class="sc-val">${pct.toFixed(1)}<span style="font-size:1.1rem">%</span></div>
-      <div class="sc-lbl">Persentase Kelulusan</div>
-      <div class="bar-track"><div class="bar-fill" id="bPct" style="width:0%"></div></div>
-      <div class="bar-cap">dari siswa yang sudah dinilai</div>
+      <div class="sc-lbl">% Kelulusan</div>
+      <div class="bar-track"><div class="bar-fill" id="bP" style="width:0%"></div></div>
+      <div class="bar-cap">dari yang sudah dinilai</div>
     </div>`;
   requestAnimationFrame(()=>setTimeout(()=>{
-    const set=(id,v)=>{ const e=document.getElementById(id); if(e) e.style.width=v+'%'; };
-    set('bTotal',100);
-    set('bLulus', total>0?(lulus/total)*100:0);
-    set('bTidak', total>0?(tidak/total)*100:0);
-    set('bPct',   pct);
+    const set=(id,v)=>{const e=document.getElementById(id);if(e)e.style.width=v+'%';};
+    set('bL',total>0?(lulus/total)*100:0);
+    set('bTD',total>0?(tidak/total)*100:0);
+    set('bP',pct);
   },80));
 }
 
-/* ════════════════════════════════════════════════════════════════
-   CHARTS
-════════════════════════════════════════════════════════════════ */
-const CF='\'Plus Jakarta Sans\',sans-serif', CC='rgba(226,232,240,.5)';
-
-function buildCharts() {
-  const {lulus,tidak}=stats(S.raw);
+/* ═══════════════ CHARTS ═══════════════ */
+const CF="'Plus Jakarta Sans',sans-serif",CC='rgba(226,232,240,.5)';
+function buildCharts(){
+  const{lulus,tidak}=getStats(S.raw);
   const pending=S.raw.filter(d=>d.status==='PENDING').length;
   const pct=(lulus+tidak)>0?((lulus/(lulus+tidak))*100).toFixed(1):'0.0';
   document.getElementById('dPct').textContent=pct+'%';
-
   if(CH.donut) CH.donut.destroy();
-  CH.donut=new Chart(document.getElementById('cDonut'),{
-    type:'doughnut',
-    data:{labels:['Lulus','Tidak Lulus','Belum Dinilai'],
-      datasets:[{data:[lulus,tidak,pending],
-        backgroundColor:['rgba(52,211,153,.85)','rgba(248,113,113,.85)','rgba(251,191,36,.7)'],
-        borderColor:['#0d1226','#0d1226','#0d1226'],borderWidth:3,hoverOffset:10}]},
+  CH.donut=new Chart(document.getElementById('cDonut'),{type:'doughnut',
+    data:{labels:['Lulus','Tidak Lulus','Belum Dinilai'],datasets:[{
+      data:[lulus,tidak,pending],
+      backgroundColor:['rgba(52,211,153,.85)','rgba(248,113,113,.85)','rgba(251,191,36,.7)'],
+      borderColor:['#0d1226','#0d1226','#0d1226'],borderWidth:3,hoverOffset:10}]},
     options:{responsive:true,maintainAspectRatio:false,cutout:'68%',
-      plugins:{legend:{position:'bottom',labels:{color:CC,font:{family:CF,size:11},padding:14,usePointStyle:true,pointStyleWidth:8}},
+      plugins:{legend:{position:'bottom',labels:{color:CC,font:{family:CF,size:11},padding:14,usePointStyle:true}},
         tooltip:{callbacks:{label:c=>` ${c.label}: ${c.raw} siswa`}}}},
   });
-
   const kl=[...new Set(S.raw.map(d=>d.kelas))].filter(Boolean).sort();
   if(CH.bar) CH.bar.destroy();
-  CH.bar=new Chart(document.getElementById('cBar'),{
-    type:'bar',
+  CH.bar=new Chart(document.getElementById('cBar'),{type:'bar',
     data:{labels:kl,datasets:[
-      {label:'Lulus',       data:kl.map(k=>S.raw.filter(d=>d.kelas===k&&d.status==='LULUS').length),       backgroundColor:'rgba(52,211,153,.75)',borderColor:'#34d399',borderWidth:1,borderRadius:5,borderSkipped:false},
-      {label:'Tidak Lulus', data:kl.map(k=>S.raw.filter(d=>d.kelas===k&&d.status==='TIDAK LULUS').length), backgroundColor:'rgba(248,113,113,.75)',borderColor:'#f87171',borderWidth:1,borderRadius:5,borderSkipped:false},
-      {label:'Belum Dinilai',data:kl.map(k=>S.raw.filter(d=>d.kelas===k&&d.status==='PENDING').length),    backgroundColor:'rgba(251,191,36,.6)',  borderColor:'#fbbf24',borderWidth:1,borderRadius:5,borderSkipped:false},
+      {label:'Lulus',data:kl.map(k=>S.raw.filter(d=>d.kelas===k&&d.status==='LULUS').length),backgroundColor:'rgba(52,211,153,.75)',borderColor:'#34d399',borderWidth:1,borderRadius:5,borderSkipped:false},
+      {label:'Tidak Lulus',data:kl.map(k=>S.raw.filter(d=>d.kelas===k&&d.status==='TIDAK LULUS').length),backgroundColor:'rgba(248,113,113,.75)',borderColor:'#f87171',borderWidth:1,borderRadius:5,borderSkipped:false},
+      {label:'Belum Dinilai',data:kl.map(k=>S.raw.filter(d=>d.kelas===k&&d.status==='PENDING').length),backgroundColor:'rgba(251,191,36,.6)',borderColor:'#fbbf24',borderWidth:1,borderRadius:5,borderSkipped:false},
     ]},
     options:{responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{position:'bottom',labels:{color:CC,font:{family:CF,size:11},padding:12,usePointStyle:true}},
-        tooltip:{mode:'index',intersect:false}},
+      plugins:{legend:{position:'bottom',labels:{color:CC,font:{family:CF,size:11},padding:12,usePointStyle:true}},tooltip:{mode:'index',intersect:false}},
       scales:{x:{ticks:{color:CC,font:{family:CF,size:11}},grid:{color:'rgba(255,255,255,.04)'}},
               y:{beginAtZero:true,ticks:{color:CC,font:{family:CF,size:11},stepSize:1},grid:{color:'rgba(255,255,255,.04)'}}}},
   });
 }
 
-/* ════════════════════════════════════════════════════════════════
-   FILTER & TABLE
-════════════════════════════════════════════════════════════════ */
-function populateKelas() {
-  const sel=document.getElementById('fKelas'), cur=sel.value;
+/* ═══════════════ FILTER + TABLE ═══════════════ */
+function populateKelas(){
+  const sel=document.getElementById('fKelas'),cur=sel.value;
   const kl=[...new Set(S.raw.map(d=>d.kelas))].filter(Boolean).sort();
   sel.innerHTML='<option value="">Semua Jurusan</option>'+kl.map(k=>`<option value="${k}">${k}</option>`).join('');
   sel.value=cur;
 }
-
-function applyRender() {
+function applyRender(){
   const q=document.getElementById('srchIn').value.toLowerCase().trim();
   const kelas=document.getElementById('fKelas').value;
   const status=document.getElementById('fStatus').value;
-
   S.filtered=S.raw.filter(d=>{
     const mQ=!q||d.nama.toLowerCase().includes(q)||(d.nisn&&d.nisn.includes(q));
-    return mQ && (!kelas||d.kelas===kelas) && (!status||d.status===status);
+    return mQ&&(!kelas||d.kelas===kelas)&&(!status||d.status===status);
   });
-
-  const col=S.sortCol, dir=S.sortDir==='asc'?1:-1;
+  const col=S.sortCol,dir=S.sortDir==='asc'?1:-1;
   S.filtered.sort((a,b)=>{
     let va=a[col],vb=b[col];
     if(va==null) va=dir>0?Infinity:-Infinity;
@@ -762,205 +728,116 @@ function applyRender() {
     if(typeof vb==='string') vb=vb.toLowerCase();
     return va>vb?dir:va<vb?-dir:0;
   });
-
-  document.getElementById('filtInfo').textContent =
-    S.filtered.length!==S.raw.length ? `Menampilkan ${S.filtered.length} dari ${S.raw.length}` : '';
+  document.getElementById('filtInfo').textContent=S.filtered.length!==S.raw.length?`Menampilkan ${S.filtered.length} dari ${S.raw.length}`:'';
   S.page=1; renderTable();
 }
-
-function renderTable() {
-  const tbody=document.getElementById('tbody');
-  const total=S.filtered.length;
-  if(!total){
-    tbody.innerHTML=`<tr><td colspan="6"><div class="empty"><i class="fas fa-folder-open"></i><p>Tidak ada data yang cocok.</p></div></td></tr>`;
-    document.getElementById('pagInfo').textContent='Tidak ada data';
-    document.getElementById('pagBtns').innerHTML='';
-    return;
-  }
-  const pp=S.perPage===9999?total:S.perPage;
-  const st=(S.page-1)*pp, en=Math.min(st+pp,total);
-  const slice=S.filtered.slice(st,en);
-
-  tbody.innerHTML=slice.map((d,i)=>{
+function renderTable(){
+  const tbody=document.getElementById('tbody'),total=S.filtered.length;
+  if(!total){ tbody.innerHTML=`<tr><td colspan="6"><div class="empty"><i class="fas fa-folder-open"></i><p>Tidak ada data yang cocok.</p></div></td></tr>`; document.getElementById('pagInfo').textContent='Tidak ada data'; document.getElementById('pagBtns').innerHTML=''; return; }
+  const pp=S.perPage===9999?total:S.perPage,st=(S.page-1)*pp,en=Math.min(st+pp,total);
+  tbody.innerHTML=S.filtered.slice(st,en).map((d,i)=>{
     const num=st+i+1;
-    const sc=d.nilaiAkhir==null
-      ?`<span class="sv sn">—</span>`
-      :`<span class="sv ${d.nilaiAkhir>=80?'sh':d.nilaiAkhir>=CFG.NILAI_MIN?'sm':'sl'}">${d.nilaiAkhir.toFixed(2)}</span>`;
-    const badge=d.status==='LULUS'
-      ?`<span class="badge b-l"><i class="fas fa-check"></i>Lulus</span>`
-      :d.status==='TIDAK LULUS'
-      ?`<span class="badge b-t"><i class="fas fa-xmark"></i>Tidak Lulus</span>`
-      :`<span class="badge b-p"><i class="fas fa-hourglass-half"></i>Belum Dinilai</span>`;
-    return`<tr>
-      <td class="td-no">${num}</td>
-      <td class="td-nisn">${d.nisn||'—'}</td>
-      <td class="td-nm">${esc(d.nama)}</td>
-      <td><span class="ktag">${esc(d.kelas||'—')}</span></td>
-      <td style="text-align:center">${sc}</td>
-      <td>${badge}</td>
-    </tr>`;
+    const sc=d.nilaiAkhir==null?`<span class="sv sn">—</span>`:`<span class="sv ${d.nilaiAkhir>=80?'sh':d.nilaiAkhir>=CFG.NILAI_MIN?'sm':'sl'}">${d.nilaiAkhir.toFixed(2)}</span>`;
+    const badge=d.status==='LULUS'?`<span class="badge b-l"><i class="fas fa-check"></i>Lulus</span>`:d.status==='TIDAK LULUS'?`<span class="badge b-t"><i class="fas fa-xmark"></i>Tidak Lulus</span>`:`<span class="badge b-p"><i class="fas fa-hourglass-half"></i>Belum</span>`;
+    return`<tr><td class="td-no">${num}</td><td class="td-nisn">${d.nisn||'—'}</td><td class="td-nm">${esc(d.nama)}</td><td><span class="ktag">${esc(d.kelas||'—')}</span></td><td style="text-align:center">${sc}</td><td>${badge}</td></tr>`;
   }).join('');
-
   document.getElementById('pagInfo').textContent=`Menampilkan ${st+1}–${en} dari ${total} siswa`;
-  const tp=S.perPage===9999?1:Math.ceil(total/pp);
-  renderPag(tp);
+  renderPag(S.perPage===9999?1:Math.ceil(total/pp));
 }
-
-function renderPag(tp) {
+function renderPag(tp){
   const wrap=document.getElementById('pagBtns');
   if(tp<=1){wrap.innerHTML='';return;}
-  const pg=S.page;
-  const pages=[...new Set([1,tp,pg,pg-1,pg+1,pg-2,pg+2])].filter(p=>p>=1&&p<=tp).sort((a,b)=>a-b);
-  const btns=[]; let prev=null;
-  for(const p of pages){
-    if(prev!==null&&p-prev>1) btns.push(`<span class="pb" style="cursor:default;opacity:.35">…</span>`);
-    btns.push(`<button class="pb ${p===pg?'act':''}" onclick="goPage(${p})">${p}</button>`);
-    prev=p;
-  }
+  const pg=S.page,pages=[...new Set([1,tp,pg,pg-1,pg+1,pg-2,pg+2])].filter(p=>p>=1&&p<=tp).sort((a,b)=>a-b);
+  const btns=[];let prev=null;
+  for(const p of pages){ if(prev!==null&&p-prev>1) btns.push(`<span class="pb" style="cursor:default;opacity:.35">…</span>`); btns.push(`<button class="pb ${p===pg?'act':''}" onclick="goPage(${p})">${p}</button>`); prev=p; }
   wrap.innerHTML=`<button class="pb" onclick="goPage(${pg-1})" ${pg<=1?'disabled':''}>‹</button>${btns.join('')}<button class="pb" onclick="goPage(${pg+1})" ${pg>=tp?'disabled':''}>›</button>`;
 }
-
-function goPage(p) {
+function goPage(p){
   const tp=Math.ceil(S.filtered.length/S.perPage);
   if(p<1||p>tp) return;
   S.page=p; renderTable();
   document.querySelector('.tbl-wrap').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
-/* ════════════════════════════════════════════════════════════════
-   SORT
-════════════════════════════════════════════════════════════════ */
+/* ═══════════════ SORT ═══════════════ */
 document.querySelectorAll('th[data-col]').forEach(th=>{
   th.addEventListener('click',()=>{
     const col=th.dataset.col;
     S.sortDir=S.sortCol===col?(S.sortDir==='asc'?'desc':'asc'):'asc';
     S.sortCol=col;
-    document.querySelectorAll('th[data-col]').forEach(t=>{
-      t.classList.remove('th-act'); t.querySelector('.sa').textContent='↕';
-    });
-    th.classList.add('th-act');
-    th.querySelector('.sa').textContent=S.sortDir==='asc'?'↑':'↓';
+    document.querySelectorAll('th[data-col]').forEach(t=>{t.classList.remove('th-a');t.querySelector('.sa').textContent='↕';});
+    th.classList.add('th-a'); th.querySelector('.sa').textContent=S.sortDir==='asc'?'↑':'↓';
     applyRender();
   });
 });
 
-/* ════════════════════════════════════════════════════════════════
-   EVENTS
-════════════════════════════════════════════════════════════════ */
-let sTimer;
-document.getElementById('srchIn').addEventListener('input',()=>{ clearTimeout(sTimer); sTimer=setTimeout(applyRender,200); });
+/* ═══════════════ EVENTS ═══════════════ */
+let sT; document.getElementById('srchIn').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(applyRender,200);});
 document.getElementById('fKelas').addEventListener('change',applyRender);
 document.getElementById('fStatus').addEventListener('change',applyRender);
-document.getElementById('ppSel').addEventListener('change',e=>{ S.perPage=parseInt(e.target.value); applyRender(); });
+document.getElementById('ppSel').addEventListener('change',e=>{S.perPage=parseInt(e.target.value);applyRender();});
 
-function showUrlInput() {
-  document.getElementById('urlPanel').style.display='block';
-  document.getElementById('urlInput').focus();
-}
-async function loadFromCustomUrl() {
+async function loadFromUrl(){
   const url=document.getElementById('urlInput').value.trim();
-  if(!url){toast('Masukkan URL CSV terlebih dahulu.','wn');return;}
-  customCsvUrl=url;
-  document.getElementById('urlPanel').style.display='none';
-  await loadData();
+  if(!url){toast('Masukkan URL CSV terlebih dahulu','wn');return;}
+  if(!url.includes('docs.google.com')&&!url.includes('output=csv')){
+    toast('URL tidak valid. Pastikan berakhiran &output=csv','er'); return;
+  }
+  customUrl=url; await loadData(url);
 }
-
-/* ════════════════════════════════════════════════════════════════
-   RENDER ALL
-════════════════════════════════════════════════════════════════ */
-function renderAll() {
-  renderStats();
-  populateKelas();
-  applyRender();
-  buildCharts();
+async function manualRefresh(){
+  const ico=document.getElementById('rfIco'); ico.classList.add('fa-spin');
+  await loadData(); setTimeout(()=>ico.classList.remove('fa-spin'),700);
 }
+function startAutoRefresh(){ clearInterval(rfTimer); rfTimer=setInterval(()=>loadData(),CFG.REFRESH_MS); }
 
-/* ════════════════════════════════════════════════════════════════
-   MANUAL REFRESH
-════════════════════════════════════════════════════════════════ */
-async function manualRefresh() {
-  const ico=document.getElementById('rfIco');
-  ico.classList.add('fa-spin');
-  await loadData();
-  setTimeout(()=>ico.classList.remove('fa-spin'),700);
-}
+/* ═══════════════ RENDER ALL ═══════════════ */
+function renderAll(){ renderStats(); populateKelas(); applyRender(); buildCharts(); }
 
-/* ════════════════════════════════════════════════════════════════
-   AUTO REFRESH
-════════════════════════════════════════════════════════════════ */
-function startAutoRefresh() {
-  clearInterval(rfTimer);
-  rfTimer=setInterval(()=>{ console.log('[AutoRefresh]'); loadData(); }, CFG.REFRESH_MS);
-}
-
-/* ════════════════════════════════════════════════════════════════
-   PDF EXPORT
-════════════════════════════════════════════════════════════════ */
-function exportPDF() {
-  try {
-    const {jsPDF}=window.jspdf;
+/* ═══════════════ PDF ═══════════════ */
+function exportPDF(){
+  try{
+    const{jsPDF}=window.jspdf;
     const doc=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
-    const {total,lulus,tidak,pct}=stats(S.raw);
+    const{total,lulus,tidak,pct}=getStats(S.raw);
     const now=new Date().toLocaleString('id-ID',{hour12:false});
-    // Header box
-    doc.setFillColor(13,18,38); doc.rect(0,0,297,32,'F');
-    doc.setFont('helvetica','bold'); doc.setFontSize(14);
-    doc.setTextColor(91,156,246);
+    doc.setFillColor(13,18,38);doc.rect(0,0,297,32,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(14);doc.setTextColor(91,156,246);
     doc.text('SMK NEGERI 1 MALUKU TENGAH',148.5,10,{align:'center'});
-    doc.setFontSize(9); doc.setFont('helvetica','normal');
-    doc.setTextColor(180,200,230);
+    doc.setFontSize(9);doc.setFont('helvetica','normal');doc.setTextColor(180,200,230);
     doc.text('Rekapitulasi Nilai dan Penetapan Kelulusan Peserta Didik – TP 2025/2026',148.5,17,{align:'center'});
-    doc.setFontSize(8); doc.setTextColor(130,160,200);
+    doc.setFontSize(8);doc.setTextColor(130,160,200);
     doc.text(`Total: ${total}  |  Lulus: ${lulus}  |  Tidak Lulus: ${tidak}  |  Persentase: ${pct.toFixed(1)}%  |  ${now}`,148.5,24,{align:'center'});
-
-    const rows=S.filtered.slice(0,1000);
-    doc.autoTable({
-      startY:36,
+    doc.autoTable({startY:36,
       head:[['No','NISN','Nama Siswa','Jurusan','Nilai Akhir','Status']],
-      body:rows.map((d,i)=>[i+1,d.nisn||'—',d.nama,d.kelas||'—',d.nilaiAkhir!=null?d.nilaiAkhir.toFixed(2):'—',d.status==='LULUS'?'LULUS':d.status==='TIDAK LULUS'?'TIDAK LULUS':'BELUM']),
-      styles:{font:'helvetica',fontSize:8,cellPadding:3,textColor:[30,40,60],overflow:'linebreak'},
+      body:S.filtered.slice(0,1000).map((d,i)=>[i+1,d.nisn||'—',d.nama,d.kelas||'—',d.nilaiAkhir!=null?d.nilaiAkhir.toFixed(2):'—',d.status==='LULUS'?'LULUS':d.status==='TIDAK LULUS'?'TIDAK LULUS':'BELUM']),
+      styles:{font:'helvetica',fontSize:8,cellPadding:3,textColor:[30,40,60]},
       headStyles:{fillColor:[25,40,100],textColor:[200,220,255],fontStyle:'bold',fontSize:8},
       alternateRowStyles:{fillColor:[245,247,252]},
-      columnStyles:{
-        0:{halign:'center',cellWidth:10},1:{cellWidth:28},2:{cellWidth:72},
-        3:{cellWidth:22,halign:'center'},4:{cellWidth:22,halign:'center'},5:{cellWidth:28,halign:'center'},
-      },
+      columnStyles:{0:{halign:'center',cellWidth:10},1:{cellWidth:28},2:{cellWidth:72},3:{cellWidth:22,halign:'center'},4:{cellWidth:22,halign:'center'},5:{cellWidth:28,halign:'center'}},
       margin:{top:36,left:10,right:10},
-      didParseCell:d=>{
-        if(d.section==='body'&&d.column.index===5){
-          if(d.cell.raw==='LULUS')     d.cell.styles.textColor=[22,101,52];
-          if(d.cell.raw==='TIDAK LULUS') d.cell.styles.textColor=[153,27,27];
-        }
-      },
+      didParseCell:d=>{ if(d.section==='body'&&d.column.index===5){ if(d.cell.raw==='LULUS') d.cell.styles.textColor=[22,101,52]; if(d.cell.raw==='TIDAK LULUS') d.cell.styles.textColor=[153,27,27]; } },
     });
     const pg=doc.internal.getNumberOfPages();
-    for(let i=1;i<=pg;i++){
-      doc.setPage(i); doc.setFontSize(7); doc.setTextColor(160,160,160);
-      doc.text(`Hal. ${i}/${pg}  |  SMK Negeri 1 Maluku Tengah  |  Sumber: ${S.source}`,148.5,206,{align:'center'});
-    }
-    doc.save(`Rekap_Kelulusan_SMKN1_${Date.now()}.pdf`);
+    for(let i=1;i<=pg;i++){ doc.setPage(i);doc.setFontSize(7);doc.setTextColor(160,160,160);doc.text(`Hal. ${i}/${pg}  |  SMK Negeri 1 Maluku Tengah`,148.5,206,{align:'center'}); }
+    doc.save('Rekap_Kelulusan_SMKN1_'+Date.now()+'.pdf');
     toast('PDF berhasil dibuat!','ok');
-  } catch(e) { toast('Gagal buat PDF: '+e.message,'er'); }
+  }catch(e){toast('Gagal buat PDF: '+e.message,'er');}
 }
 
-/* ════════════════════════════════════════════════════════════════
-   TOAST
-════════════════════════════════════════════════════════════════ */
-function toast(msg,type='in') {
+/* ═══════════════ TOAST ═══════════════ */
+function toast(msg,type='in'){
   const z=document.getElementById('tz');
   const ico={ok:'fa-circle-check',er:'fa-circle-xmark',in:'fa-circle-info',wn:'fa-triangle-exclamation'};
   const el=document.createElement('div');
   el.className=`toast t-${type}`;
   el.innerHTML=`<i class="fas ${ico[type]||'fa-circle-info'}"></i><span>${msg}</span>`;
   z.appendChild(el);
-  setTimeout(()=>{ el.style.animation='tIn .3s ease reverse'; setTimeout(()=>el.remove(),300); },4500);
+  setTimeout(()=>{el.style.animation='tIn .3s ease reverse';setTimeout(()=>el.remove(),300);},4500);
 }
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 
-function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-
-/* ════════════════════════════════════════════════════════════════
-   STATIC FALLBACK DATA (140 siswa dari dokumen)
-════════════════════════════════════════════════════════════════ */
+/* ═══════════════ STATIC DATA ═══════════════ */
 const STATIC_DATA=(()=>{
   const d=[
     ['0089987403','ALDY SOPAMENA','XII/AKL',70.96,'LULUS'],
@@ -1107,8 +984,8 @@ const STATIC_DATA=(()=>{
   return d.map(([nisn,nama,kelas,nilaiAkhir,status],i)=>({no:i+1,nisn,nama,kelas,nilaiAkhir,status}));
 })();
 
-/* ════ BOOT ════ */
-(async()=>{ showSkeleton(); await loadData(); startAutoRefresh(); })();
+/* ═══════════════ BOOT ═══════════════ */
+(async()=>{ showSkel(); await loadData(); startAutoRefresh(); })();
 </script>
 </body>
 </html>
